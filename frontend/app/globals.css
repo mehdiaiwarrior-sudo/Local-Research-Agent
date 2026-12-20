@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==================== LIGHT THEME (پیش‌فرض) ==================== */
+:root {
+  --bg: #f8fafc;
+  --bg-grad-1: rgba(16, 185, 129, 0.06);
+  --bg-grad-2: rgba(59, 130, 246, 0.04);
+
+  --fg: #0f172a;
+  --fg-secondary: #334155;
+  --muted: #64748b;
+  --muted-light: #94a3b8;
+
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(15, 23, 42, 0.08);
+  --glass-hover: rgba(15, 23, 42, 0.04);
+
+  --surface: rgba(15, 23, 42, 0.03);
+  --surface-hover: rgba(15, 23, 42, 0.06);
+  --input-bg: rgba(255, 255, 255, 0.6);
+  --input-border: rgba(15, 23, 42, 0.12);
+
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-bg: rgba(5, 150, 105, 0.1);
+  --accent-bg-hover: rgba(5, 150, 105, 0.18);
+  --accent-text: #047857;
+
+  --prose-fg: #1e293b;
+  --code-bg: rgba(15, 23, 42, 0.06);
+  --blockquote-border: #059669;
+  --blockquote-fg: #64748b;
+
+  --scrollbar-thumb: rgba(15, 23, 42, 0.15);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.25);
+  --scrollbar-track: rgba(15, 23, 42, 0.03);
+
+  --shimmer-mid: rgba(15, 23, 42, 0.06);
+}
+
+/* ==================== DARK THEME ==================== */
+.dark {
+  --bg: #09090b;
+  --bg-grad-1: rgba(16, 185, 129, 0.15);
+  --bg-grad-2: rgba(59, 130, 246, 0.1);
+
+  --fg: #fafafa;
+  --fg-secondary: #e4e4e7;
+  --muted: #a1a1aa;
+  --muted-light: #71717a;
+
+  --glass-bg: rgba(24, 24, 27, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.05);
+
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-hover: rgba(255, 255, 255, 0.1);
+  --input-bg: rgba(0, 0, 0, 0.4);
+  --input-border: rgba(255, 255, 255, 0.1);
+
+  --accent: #10b981;
+  --accent-hover: #34d399;
+  --accent-bg: rgba(16, 185, 129, 0.1);
+  --accent-bg-hover: rgba(16, 185, 129, 0.2);
+  --accent-text: #34d399;
+
+  --prose-fg: #e4e4e7;
+  --code-bg: rgba(255, 255, 255, 0.08);
+  --blockquote-border: #10b981;
+  --blockquote-fg: #a1a1aa;
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.1);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.2);
+  --scrollbar-track: rgba(0, 0, 0, 0.2);
+
+  --shimmer-mid: rgba(255, 255, 255, 0.08);
+}
+
+/* ==================== BASE ==================== */
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-vazir), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, var(--bg-grad-1), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 0%, var(--bg-grad-2), transparent);
+  background-attachment: fixed;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+/* ==================== PROSE ==================== */
+.prose-invert { color: var(--prose-fg); }
+.prose-invert h1, .prose-invert h2, .prose-invert h3 {
+  color: var(--fg);
+  font-weight: 600;
+}
+.prose-invert h1 { font-size: 1.875rem; margin: 1.5rem 0 1rem; }
+.prose-invert h2 { font-size: 1.5rem; margin: 1.25rem 0 0.75rem; }
+.prose-invert h3 { font-size: 1.25rem; margin: 1rem 0 0.5rem; }
+.prose-invert p { margin: 0.75rem 0; line-height: 1.75; }
+.prose-invert ul, .prose-invert ol { margin: 0.75rem 0; padding-right: 1.5rem; }
+.prose-invert li { margin: 0.3rem 0; }
+.prose-invert a { color: var(--accent); text-decoration: underline; }
+.prose-invert code {
+  background: var(--code-bg);
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+  direction: ltr;
+  display: inline-block;
+}
+.prose-invert pre {
+  background: var(--code-bg);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--glass-border);
+  direction: ltr;
+  text-align: left;
+}
+.prose-invert blockquote {
+  border-right: 3px solid var(--blockquote-border);
+  padding-right: 1rem;
+  margin: 0.75rem 0;
+  color: var(--blockquote-fg);
+}
+.prose-invert table { border-collapse: collapse; margin: 0.75rem 0; }
+.prose-invert th, .prose-invert td {
+  border: 1px solid var(--glass-border);
+  padding: 0.4rem 0.7rem;
+}
+.prose-invert th { background: var(--surface); }
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fade-in-up 0.35s ease-out both; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in { animation: fade-in 0.3s ease-out both; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.animate-pulse-ring { animation: pulse-ring 1.5s ease-out infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--shimmer-mid) 50%,
+    transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.15); }
+  50% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.35); }
+}
+.animate-glow { animation: glow 2.5s ease-in-out infinite; }
+
+/* ==================== SCROLLBAR ==================== */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
